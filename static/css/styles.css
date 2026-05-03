@@ -1,0 +1,94 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: radial-gradient(circle at top, #153442, #305865, #1c1a1a);
+    color: #fff;
+}
+
+/* Container */
+.container {
+    text-align: center;
+    padding: 30px;
+    border-radius: 10px;
+
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(12px);
+
+    box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+    width: 420px;
+}
+
+/* Title */
+h2 {
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+/* Canvas */
+canvas {
+    background: #111;
+    border-radius: 15px;
+    box-shadow: 
+        0 0 20px rgba(0, 245, 212, 0.3),
+        inset 0 0 10px rgba(0,0,0,0.8);
+}
+
+/* Controls */
+.controls {
+    margin-top: 20px;
+}
+
+/* Buttons */
+.btn {
+    padding: 10px 16px;
+    margin: 5px;
+    border: none;
+    border-radius: 8px;
+
+    background: #00d1b2;
+    color: #000;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* Special play button */
+.play {
+    background: #00f5d4;
+}
+
+/* Hover */
+.btn:hover {
+    transform: translateY(-2px);
+    background: #00ffe1;
+}
+
+/* Active click */
+.btn:active {
+    transform: scale(0.95);
+}
+
+/* Pattern text */
+.pattern-text {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #bbb;
+}
+
+.pattern-text strong {
+    color: #00f5d4;
+}

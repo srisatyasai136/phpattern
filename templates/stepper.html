@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pattern Lock Viewer</title>
+
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Pattern #{{ index }}</h2>
+
+    <canvas id="lockCanvas" width="300" height="300"></canvas>
+
+    <div class="controls">
+        <a href="?index={{ prev_index }}"><button class="btn">Previous</button></a>
+        <button class="btn play" onclick="animatePattern()">▶ Play</button>
+        <a href="?index={{ next_index }}"><button class="btn">Next</button></a>
+    </div>
+
+    <p class="pattern-text">
+        Pattern: <strong>{{ pattern }}</strong>
+    </p>
+</div>
+
+<script>
+const pattern = "{{ pattern }}";
+
+const coords = {
+    '1': [75, 75], '2': [150, 75], '3': [225, 75],
+    '4': [75, 150], '5': [150, 150], '6': [225, 150],
+    '7': [75, 225], '8': [150, 225], '9': [225, 225]
+};
+
+function drawGrid() {
+    const ctx = document.getElementById('lockCanvas').getContext('2d');
+    ctx.clearRect(0, 0, 300, 300);
+
+    ctx.fillStyle = "#555";
+
+    for (let key in coords) {
+        ctx.beginPath();
+        ctx.arc(coords[key][0], coords[key][1], 10, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+async function animatePattern() {
+    const ctx = document.getElementById('lockCanvas').getContext('2d');
+
+    drawGrid();
+
+    ctx.strokeStyle = "#00f5d4";
+    ctx.lineWidth = 6;
+    ctx.lineJoin = "round";
+
+    let points = pattern.split('');
+
+    for (let i = 0; i < points.length; i++) {
+
+        let p = coords[points[i]];
+
+        // highlight node
+        ctx.fillStyle = "#00f5d4";
+        ctx.beginPath();
+        ctx.arc(p[0], p[1], 14, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (i > 0) {
+            let prev = coords[points[i - 1]];
+
+            ctx.beginPath();
+            ctx.moveTo(prev[0], prev[1]);
+            ctx.lineTo(p[0], p[1]);
+            ctx.stroke();
+        }
+
+        await new Promise(r => setTimeout(r, 400));
+    }
+}
+
+drawGrid();
+</script>
+
+</body>
+</html>
